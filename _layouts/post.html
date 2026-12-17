@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ page.description | default: page.title | escape }}">
+    <title>{{ page.title | escape }} - Silicon Lab Journal</title>
+    <style>
+        :root {
+            --ink: #13213a;
+            --muted: #52627a;
+            --line: #dce5f1;
+            --surface: #fff;
+            --page: #f3f6fb;
+            --brand-dark: #0c3f91;
+            --shadow: 0 12px 32px rgb(22 46 82 / 7%);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 4rem;
+            color: var(--ink);
+            background: var(--page);
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            line-height: 1.75;
+        }
+
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.25rem 0 1.25rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: inherit;
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .brand img {
+            display: block;
+            flex: 0 0 auto;
+            width: 4.25rem;
+            height: 4.25rem;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        nav a {
+            padding: 0.55rem 0.9rem;
+            border-radius: 0.6rem;
+            color: var(--brand-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background: var(--surface);
+        }
+
+        a:focus-visible {
+            outline: 3px solid #75a8ff;
+            outline-offset: 3px;
+        }
+
+        .banner {
+            margin: 0 0 1.5rem;
+        }
+
+        .banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border: 1px solid rgb(15 31 57 / 8%);
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        main {
+            padding: clamp(1.35rem, 3.5vw, 2.5rem);
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            background: var(--surface);
+            box-shadow: var(--shadow);
+        }
+
+        main img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        main h1,
+        main h2,
+        main h3 {
+            line-height: 1.3;
+            letter-spacing: -0.025em;
+        }
+
+        main h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.15;
+        }
+
+        main p,
+        main li {
+            color: var(--muted);
+        }
+
+        .site-footer {
+            margin-top: 2rem;
+            padding: 1.5rem 0 0;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .site-footer p {
+            margin: 0 0 0.5rem;
+        }
+
+        .footer-nav {
+            margin-top: 0.75rem;
+        }
+
+        @media (max-width: 520px) {
+            .site-header {
+                align-items: stretch;
+                flex-direction: column;
+                gap: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Silicon Lab Journal home">
+            <img src="/Silicon%20Lab%20Journal.jpg" alt="">
+            <span>Silicon Lab Journal</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/contact.html">Contact</a>
+            <a href="/affiliates.html">Affiliates</a>
+        </nav>
+    </header>
+    <figure class="banner">
+        <img src="/SiliconLabJournal_%20Futuristic%20Tech%20Banner.png"
+             alt="Silicon Lab Journal: Learn, Build, Innovate across FPGA, aerospace, embedded systems, digital communications, and signal processing.">
+    </figure>
+    <main>
+        {{ content }}
+    </main>
+    <footer class="site-footer">
+        <p>As an Amazon Associate I earn from qualifying purchases.</p>
+        <p>Some Temu, Payhip, and other partner links may be referral links; I may earn a commission or receive another benefit.</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="/">Home</a>
+            <a href="/contact.html">Contact</a>
+            <a href="/affiliates.html">Affiliates</a>
+        </nav>
+    </footer>
+</body>
+</html>

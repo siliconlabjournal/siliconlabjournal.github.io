@@ -9,111 +9,291 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1834229143546426"
      crossorigin="anonymous"></script>
     <style>
-        * {
+        :root {
+            color-scheme: light;
+            --ink: #13213a;
+            --muted: #52627a;
+            --line: #dce5f1;
+            --surface: #fff;
+            --page: #f3f6fb;
+            --brand: #1459c7;
+            --brand-dark: #0c3f91;
+            --shadow: 0 12px 32px rgb(22 46 82 / 7%);
+        }
+
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
         }
 
         body {
-            max-width: 1200px;
+            max-width: 1240px;
             margin: 0 auto;
-            padding: 1rem;
-            color: #172033;
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
+            padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 4rem;
+            color: var(--ink);
+            background: var(--page);
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            font-size: 1rem;
+            line-height: 1.7;
         }
 
         .site-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
+            gap: 1.5rem;
             margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid #e5e7eb;
+            padding: 0.25rem 0 1.25rem;
+            border-bottom: 1px solid var(--line);
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 1rem;
             color: inherit;
-            font-size: 1.25rem;
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
             font-weight: 700;
+            letter-spacing: -0.025em;
             text-decoration: none;
         }
 
         .brand img {
-            width: 4rem;
-            height: 4rem;
-            object-fit: cover;
+            display: block;
+            flex: 0 0 auto;
+            width: 4.25rem;
+            height: 4.25rem;
+            object-fit: contain;
         }
 
         nav {
             display: flex;
-            gap: 1.25rem;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.4rem;
         }
 
         nav a {
-            color: #0366d6;
+            padding: 0.55rem 0.9rem;
+            border-radius: 0.6rem;
+            color: var(--brand-dark);
             font-weight: 600;
             text-decoration: none;
+            transition: background-color 160ms ease, color 160ms ease;
         }
 
-        nav a:hover {
-            text-decoration: underline;
+        nav a:hover,
+        nav a:focus-visible {
+            background: var(--surface);
+            color: var(--brand);
         }
 
         .banner {
-            margin: 0 0 2rem;
+            margin: 0 0 1.5rem;
         }
 
         .banner img {
             display: block;
             width: 100%;
             height: auto;
-            border-radius: 0.5rem;
+            object-fit: contain;
+            border: 1px solid rgb(15 31 57 / 8%);
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
         }
 
         .social-links {
-            margin: 0 0 2rem;
-            padding: 1.25rem;
-            border: 1px solid #e5e7eb;
-            border-radius: 0.5rem;
-            background: #f8fafc;
+            margin-bottom: 1.5rem;
+            padding: clamp(1.25rem, 3vw, 1.75rem);
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            background: var(--surface);
+            box-shadow: var(--shadow);
         }
 
         .social-links h2 {
-            margin-top: 0;
+            margin: 0 0 1rem;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
         }
 
         .social-links ul {
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
             gap: 0.75rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .social-links li {
+            min-width: 0;
+            list-style: none;
+        }
+
+        .social-links a {
+            display: flex;
+            min-height: 2.9rem;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid #d6e2f5;
+            border-radius: 0.7rem;
+            background: #f5f8ff;
+            color: var(--brand-dark);
+            font-weight: 650;
+            text-align: center;
+            text-decoration: none;
+            transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-2px);
+            border-color: #9db9e8;
+            background: #eaf1ff;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #75a8ff;
+            outline-offset: 3px;
+        }
+
+        .intro,
+        .content-section {
+            margin-bottom: 1.5rem;
+            padding: clamp(1.35rem, 3.5vw, 2.5rem);
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            background: var(--surface);
+            box-shadow: var(--shadow);
+        }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            margin-bottom: 0.75rem;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            line-height: 1.12;
+            letter-spacing: -0.045em;
+        }
+
+        h2 {
+            margin-bottom: 1.25rem;
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            line-height: 1.25;
+            letter-spacing: -0.03em;
+        }
+
+        .intro p {
+            max-width: 72ch;
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+        }
+
+        .topic-grid,
+        .article-list {
+            display: grid;
             margin: 0;
             padding: 0;
             list-style: none;
         }
 
-        .social-links a {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            border-radius: 0.35rem;
-            background: #0366d6;
-            color: #fff;
-            font-weight: 600;
-            text-decoration: none;
+        .topic-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
         }
 
-        .social-links a:hover {
-            background: #024ea4;
+        .topic-grid li {
+            padding: 1.25rem;
+            border: 1px solid var(--line);
+            border-radius: 0.8rem;
+            background: #fbfcff;
+            color: var(--muted);
+        }
+
+        .topic-grid strong {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: var(--ink);
+            font-size: 1.05rem;
+        }
+
+        .article-list {
+            gap: 0.7rem;
+        }
+
+        .article-list a {
+            display: block;
+            padding: 0.9rem 1.1rem;
+            border: 1px solid var(--line);
+            border-radius: 0.7rem;
+            background: #fbfcff;
+            color: var(--brand-dark);
+            font-weight: 650;
+            text-decoration: none;
+            transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+        }
+
+        .article-list a:hover {
+            transform: translateX(3px);
+            border-color: #9db9e8;
+            background: #f3f7ff;
             text-decoration: underline;
+        }
+
+        .site-footer {
+            margin-top: 2rem;
+            padding: 1.5rem 0 0;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .site-footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: flex-start;
+            gap: 0.4rem;
+            margin: 0.75rem 0 0 -0.5rem;
+        }
+
+        @media (max-width: 760px) {
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 520px) {
             .site-header {
-                align-items: flex-start;
                 flex-direction: column;
+                align-items: stretch;
+                gap: 0.9rem;
+            }
+
+            nav {
+                justify-content: flex-start;
+                margin-left: -0.5rem;
+            }
+
+            .topic-grid li {
+                padding: 1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
@@ -127,6 +307,7 @@
         <nav aria-label="Main navigation">
             <a href="/">Home</a>
             <a href="/contact.html">Contact</a>
+            <a href="/affiliates.html">Affiliates</a>
         </nav>
     </header>
     <main>
@@ -145,29 +326,44 @@
                 <li><a href="https://medium.com/@F.S.Bilal" target="_blank" rel="noopener noreferrer">Medium</a></li>
             </ul>
         </section>
-        <h1>Welcome to Silicon Lab Journal</h1>
-        <p>Your definitive window into the bleeding edge of engineering—where foundational silicon design meets the future of intelligent machines. Exploring FPGA firmware, artificial intelligence, robotics, and upcoming technology.</p>
+        <section class="intro" aria-labelledby="welcome-heading">
+            <h1 id="welcome-heading">Welcome to Silicon Lab Journal</h1>
+            <p>Your definitive window into the bleeding edge of engineering—where foundational silicon design meets the future of intelligent machines. Exploring FPGA firmware, artificial intelligence, robotics, and upcoming technology.</p>
+        </section>
 
-        <h2>What We Cover</h2>
-        <ul>
-            <li><strong>FPGA & Embedded Hardware:</strong> Deep dives into modular logic design, custom Verilog/VHDL architectures, and high-speed data acquisition.</li>
-            <li><strong>Artificial Intelligence & Machine Learning:</strong> Practical exploration of neural networks, fixed-point quantization, and Bayesian reasoning in edge devices.</li>
-            <li><strong>Robotics & Autonomous Systems:</strong> Mechanized intelligence, control systems, and the hardware-software co-design powering next-gen robots.</li>
-            <li><strong>Emerging Tech Frontiers:</strong> Cutting-edge dispatches on tomorrow's computing paradigms, smart infrastructure, and breakthrough tech news.</li>
-        </ul>
+        <section class="content-section" aria-labelledby="topics-heading">
+            <h2 id="topics-heading">What We Cover</h2>
+            <ul class="topic-grid">
+                <li><strong>FPGA & Embedded Hardware:</strong> Deep dives into modular logic design, custom Verilog/VHDL architectures, and high-speed data acquisition.</li>
+                <li><strong>Artificial Intelligence & Machine Learning:</strong> Practical exploration of neural networks, fixed-point quantization, and Bayesian reasoning in edge devices.</li>
+                <li><strong>Robotics & Autonomous Systems:</strong> Mechanized intelligence, control systems, and the hardware-software co-design powering next-gen robots.</li>
+                <li><strong>Emerging Tech Frontiers:</strong> Cutting-edge dispatches on tomorrow's computing paradigms, smart infrastructure, and breakthrough tech news.</li>
+            </ul>
+        </section>
 
-        <h2>Latest Articles</h2>
-        <ul>
-            <li>
-                <a href="/2026/12/15/project-vellum-when-ai-starts-consuming-the-worlds-books.html">Project Vellum: When AI Starts Consuming the World’s Books</a>
-            </li>
-            <li>
-                <a href="AI/Bayes_Theorem.html">Bayes' Theorem: The Engine of Uncertainty in Artificial Intelligence</a>
-            </li>
-            <li>
-                <a href="FPGA/FPGA_vs_Microcontrollers.html">FPGA vs Microcontrollers: Navigating the Technological Turf</a>
-            </li>
-        </ul>
+        <section class="content-section" aria-labelledby="articles-heading">
+            <h2 id="articles-heading">Latest Articles</h2>
+            <ul class="article-list">
+                <li>
+                    <a href="/2026/12/15/project-vellum-when-ai-starts-consuming-the-worlds-books.html">Project Vellum: When AI Starts Consuming the World’s Books</a>
+                </li>
+                <li>
+                    <a href="AI/Bayes_Theorem.html">Bayes' Theorem: The Engine of Uncertainty in Artificial Intelligence</a>
+                </li>
+                <li>
+                    <a href="FPGA/FPGA_vs_Microcontrollers.html">FPGA vs Microcontrollers: Navigating the Technological Turf</a>
+                </li>
+            </ul>
+        </section>
     </main>
+    <footer class="site-footer">
+        <p>As an Amazon Associate I earn from qualifying purchases.</p>
+        <p>Some Temu, Payhip, and other partner links may be referral links; I may earn a commission or receive another benefit.</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="/">Home</a>
+            <a href="/contact.html">Contact</a>
+            <a href="/affiliates.html">Affiliates</a>
+        </nav>
+    </footer>
 </body>
 </html>
