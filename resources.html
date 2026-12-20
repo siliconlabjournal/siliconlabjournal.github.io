@@ -205,7 +205,11 @@
             color: var(--muted);
         }
 
-        .gear-card button {
+        .gear-card button,
+        .gear-card .gear-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             min-height: 2.75rem;
             margin-top: auto;
             padding: 0.6rem 0.9rem;
@@ -216,7 +220,8 @@
             font: inherit;
             font-size: 0.9rem;
             font-weight: 650;
-            cursor: not-allowed;
+            cursor: pointer;
+            text-decoration: none;
         }
 
         .site-footer {
@@ -271,94 +276,102 @@
         <section class="page-intro" aria-labelledby="page-title">
             <p class="eyebrow">CURATED TOOLS &amp; LEARNING</p>
             <h1 id="page-title">Resources</h1>
-            <p>Self-paced guides, project files, and practical hardware tools for prototyping, testing, and building across FPGA, embedded systems, and DSP.</p>
+            <p>Books, courses, digital guides, and lab gear I recommend for building across AI, FPGA, embedded systems, and DSP.</p>
+            <p><small>Disclosure: As an Amazon Associate I earn from qualifying purchases. Some links to Udemy, Temu, Payhip, and other partners may be referral links where I earn a commission at no extra cost to you.</small></p>
         </section>
 
-        <aside class="disclosure" aria-label="Affiliate disclosure">
-            <p><strong>As an Amazon Associate I earn from qualifying purchases.</strong></p>
-            <p>Some Temu, Payhip, and other partner links may be referral links; I may earn a commission or receive another benefit.</p>
-        </aside>
-
-        <section class="gear-category" aria-labelledby="store-heading">
-            <h2 id="store-heading">Courses &amp; Digital Guides</h2>
+        <section class="gear-category" aria-labelledby="courses-heading">
+            <h2 id="courses-heading">Courses &amp; Digital Guides</h2>
             <div class="gear-grid">
                 <article class="gear-card">
                     <span class="program-badge">Payhip</span>
-                    <h3>Digital engineering guides and project resources</h3>
-                    <p>Browse downloadable learning materials, reference guides, and project resources from the Silicon Lab Journal storefront.</p>
-                    <button type="button" disabled title="Replace this placeholder with your Payhip storefront URL.">Add storefront link</button>
+                    <h3>Payhip Storefront</h3>
+                    <p>Downloadable engineering guides, worksheets, and project resources from Silicon Lab Journal.</p>
+                    <a class="gear-button" href="YOUR_PAYHIP_LINK" target="_blank" rel="nofollow sponsored noopener noreferrer">Browse Guides</a>
+                </article>
+                <article class="gear-card">
+                    <span class="program-badge">Udemy</span>
+                    <h3>Udemy — Python &amp; Data Foundations</h3>
+                    <p>Recommended starting point for building Python, NumPy, and Pandas skills.</p>
+                    <a class="gear-button" href="YOUR_UDEMY_LINK_1" target="_blank" rel="nofollow sponsored noopener noreferrer">View on Udemy</a>
+                </article>
+                <article class="gear-card">
+                    <span class="program-badge">Udemy</span>
+                    <h3>Udemy — Machine Learning &amp; AI</h3>
+                    <p>Hands-on projects covering regression, classification, and practical ML workflows.</p>
+                    <a class="gear-button" href="YOUR_UDEMY_LINK_2" target="_blank" rel="nofollow sponsored noopener noreferrer">View on Udemy</a>
                 </article>
             </div>
         </section>
 
-        <section class="gear-category" aria-labelledby="fpga-heading">
-            <h2 id="fpga-heading">FPGA &amp; Dev Boards</h2>
+        <section class="gear-category" aria-labelledby="books-heading">
+            <h2 id="books-heading">Tech &amp; Engineering Books</h2>
             <div class="gear-grid">
                 <article class="gear-card">
-                    <span class="program-badge">Amazon</span>
-                    <h3>FPGA development board</h3>
-                    <p>Prototype RTL designs, explore programmable logic, and test digital interfaces on real hardware.</p>
-                    <button type="button" disabled title="Replace this placeholder with your tagged Amazon URL.">Add tagged link</button>
+                    <span class="program-badge">Amazon Associates</span>
+                    <h3>Hands-On Machine Learning</h3>
+                    <p>Practical guide to Scikit-Learn, Keras, and TensorFlow.</p>
+                    <a class="gear-button" href="YOUR_AMAZON_LINK_BOOK_1" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Price on Amazon</a>
                 </article>
                 <article class="gear-card">
-                    <span class="program-badge">Temu</span>
-                    <h3>USB logic analyzer</h3>
-                    <p>Inspect digital signals and troubleshoot timing or communication issues while developing FPGA projects.</p>
-                    <button type="button" disabled title="Replace this placeholder with your Temu referral URL.">Add referral link</button>
+                    <span class="program-badge">Amazon Associates</span>
+                    <h3>Bayesian Methods &amp; Probability</h3>
+                    <p>Intuitive probability and Bayesian reasoning for AI and engineering.</p>
+                    <a class="gear-button" href="YOUR_AMAZON_LINK_BOOK_2" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Price on Amazon</a>
+                </article>
+                <article class="gear-card">
+                    <span class="program-badge">Amazon Associates</span>
+                    <h3>Digital Design &amp; Computer Architecture</h3>
+                    <p>Strong foundation for FPGA, Verilog, and digital systems learners.</p>
+                    <a class="gear-button" href="YOUR_AMAZON_LINK_BOOK_3" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Price on Amazon</a>
                 </article>
             </div>
         </section>
 
-        <section class="gear-category" aria-labelledby="embedded-heading">
-            <h2 id="embedded-heading">Embedded &amp; Microcontrollers</h2>
+        <section class="gear-category" aria-labelledby="devkits-heading">
+            <h2 id="devkits-heading">FPGA &amp; Embedded Dev Kits</h2>
             <div class="gear-grid">
                 <article class="gear-card">
-                    <span class="program-badge">Amazon</span>
-                    <h3>Microcontroller development board</h3>
-                    <p>Build firmware prototypes, connect common peripherals, and learn embedded programming hands-on.</p>
-                    <button type="button" disabled title="Replace this placeholder with your tagged Amazon URL.">Add tagged link</button>
+                    <span class="program-badge">Amazon Associates</span>
+                    <h3>FPGA Development Board</h3>
+                    <p>Prototype RTL designs and test digital interfaces on real hardware.</p>
+                    <a class="gear-button" href="YOUR_AMAZON_LINK_FPGA" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Price on Amazon</a>
                 </article>
                 <article class="gear-card">
                     <span class="program-badge">Temu</span>
-                    <h3>Breadboard and jumper-wire kit</h3>
-                    <p>Quickly assemble and rework small circuits without soldering during early-stage experiments.</p>
-                    <button type="button" disabled title="Replace this placeholder with your Temu referral URL.">Add referral link</button>
+                    <h3>USB Logic Analyzer</h3>
+                    <p>Inspect digital signals and debug timing or protocol issues.</p>
+                    <a class="gear-button" href="YOUR_TEMU_LINK_ANALYZER" target="_blank" rel="nofollow sponsored noopener noreferrer">View on Temu</a>
+                </article>
+                <article class="gear-card">
+                    <span class="program-badge">Amazon Associates</span>
+                    <h3>Microcontroller Starter Kit</h3>
+                    <p>Build firmware prototypes and connect sensors and peripherals.</p>
+                    <a class="gear-button" href="YOUR_AMAZON_LINK_MCU" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Price on Amazon</a>
                 </article>
             </div>
         </section>
 
-        <section class="gear-category" aria-labelledby="lab-heading">
-            <h2 id="lab-heading">Lab &amp; Soldering Tools</h2>
+        <section class="gear-category" aria-labelledby="lab-gear-heading">
+            <h2 id="lab-gear-heading">Lab &amp; Prototyping Gear</h2>
             <div class="gear-grid">
                 <article class="gear-card">
-                    <span class="program-badge">Amazon</span>
-                    <h3>Temperature-controlled soldering station</h3>
-                    <p>Assemble and repair through-hole or surface-mount prototypes with adjustable heat control.</p>
-                    <button type="button" disabled title="Replace this placeholder with your tagged Amazon URL.">Add tagged link</button>
+                    <span class="program-badge">Amazon Associates</span>
+                    <h3>Temperature-Controlled Soldering Station</h3>
+                    <p>Assemble and rework through-hole or SMD prototypes cleanly.</p>
+                    <a class="gear-button" href="YOUR_AMAZON_LINK_SOLDER" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Price on Amazon</a>
                 </article>
                 <article class="gear-card">
                     <span class="program-badge">Temu</span>
-                    <h3>Precision electronics hand tools</h3>
-                    <p>Handle small components, trim leads, and keep bench work organized during electronics builds.</p>
-                    <button type="button" disabled title="Replace this placeholder with your Temu referral URL.">Add referral link</button>
-                </article>
-            </div>
-        </section>
-
-        <section class="gear-category" aria-labelledby="robotics-heading">
-            <h2 id="robotics-heading">Sensors &amp; Robotics</h2>
-            <div class="gear-grid">
-                <article class="gear-card">
-                    <span class="program-badge">Amazon</span>
-                    <h3>Sensor modules starter kit</h3>
-                    <p>Explore environmental sensing, motion detection, and microcontroller data acquisition.</p>
-                    <button type="button" disabled title="Replace this placeholder with your tagged Amazon URL.">Add tagged link</button>
+                    <h3>Breadboard &amp; Jumper-Wire Kit</h3>
+                    <p>Quickly assemble and rework circuits during early testing.</p>
+                    <a class="gear-button" href="YOUR_TEMU_LINK_BREADBOARD" target="_blank" rel="nofollow sponsored noopener noreferrer">View on Temu</a>
                 </article>
                 <article class="gear-card">
                     <span class="program-badge">Temu</span>
-                    <h3>Small robotics chassis and motor set</h3>
-                    <p>Create a mobile robotics platform for experimenting with motor control and obstacle sensing.</p>
-                    <button type="button" disabled title="Replace this placeholder with your Temu referral URL.">Add referral link</button>
+                    <h3>Precision Electronics Hand Tools</h3>
+                    <p>Tweezers, flush cutters, and small tools for bench work.</p>
+                    <a class="gear-button" href="YOUR_TEMU_LINK_TOOLS" target="_blank" rel="nofollow sponsored noopener noreferrer">View on Temu</a>
                 </article>
             </div>
         </section>
